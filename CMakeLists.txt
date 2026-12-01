@@ -9,7 +9,7 @@ else()
     set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64")
 endif()
 
-project(ImagePlus VERSION 1.2.2)
+project(ImagePlus VERSION 1.2.3)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
@@ -37,7 +37,7 @@ endif()
 CPMAddPackage(
     NAME libwebp
     GITHUB_REPOSITORY "webmproject/libwebp"
-    GIT_TAG "4510224"
+    GIT_TAG "63822db"
     OPTIONS
         "WEBP_BUILD_CWEBP OFF"
         "WEBP_BUILD_DWEBP OFF"
@@ -55,15 +55,15 @@ endif()
 target_link_libraries(${PROJECT_NAME} webp webpdemux webpencode libwebpmux)
 
 # QOI
-CPMAddPackage("gh:phoboslab/qoi#316593b")
+CPMAddPackage("gh:phoboslab/qoi#ffb2d2c")
 target_include_directories(${PROJECT_NAME} PUBLIC ${qoi_SOURCE_DIR})
 
 # spng
-CPMAddPackage("gh:richgel999/miniz#c883286")
+CPMAddPackage("gh:richgel999/miniz#347653f")
 CPMAddPackage(
     NAME spng
     GITHUB_REPOSITORY "randy408/libspng"
-    GIT_TAG "adc9439"
+    GIT_TAG "8dc9b96"
     DOWNLOAD_ONLY ON
 )
 add_library(spng STATIC ${spng_SOURCE_DIR}/spng/spng.c)
@@ -79,7 +79,7 @@ target_link_libraries(${PROJECT_NAME} spng)
 CPMAddPackage(
     NAME libjxl
     GITHUB_REPOSITORY "libjxl/libjxl"
-    GIT_TAG "53042ec"
+    GIT_TAG "5c01630"
     OPTIONS
         "JPEGXL_ENABLE_TOOLS OFF"
         "JPEGXL_ENABLE_DOXYGEN OFF"
@@ -102,7 +102,7 @@ target_compile_definitions(jxl PUBLIC JXL_STATIC_DEFINE)
 target_link_libraries(${PROJECT_NAME} jxl jxl_threads)
 
 # stb
-CPMAddPackage("gh:nothings/stb#fede005")
+CPMAddPackage("gh:nothings/stb#6b5799b")
 target_include_directories(${PROJECT_NAME} PUBLIC ${stb_SOURCE_DIR})
 
 # cgbi

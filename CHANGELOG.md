@@ -1,3 +1,6 @@
+# v1.2.3
+- Fixed an issue with non-latin filepaths on Windows
+
 # v1.2.2
 - Fix CgBI decoder using wrong blend mode on iOS
 

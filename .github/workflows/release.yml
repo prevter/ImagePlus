@@ -7,58 +7,19 @@ permissions:
   contents: write
 
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        config:
-          - name: Windows
-            os: windows-latest
-
-          - name: macOS
-            os: macos-latest
-
-          - name: iOS
-            os: macos-latest
-            target: iOS
-
-          - name: Android32
-            os: ubuntu-latest
-            target: Android32
-
-          - name: Android64
-            os: ubuntu-latest
-            target: Android64
-
-    name: ${{ matrix.config.name }}
-    runs-on: ${{ matrix.config.os }}
-
-    steps:
-      - uses: actions/checkout@v6
-
-      - name: Build the mod
-        uses: geode-sdk/build-geode-mod@main
-        with:
-          sdk: nightly
-          combine: true
-          export-pdb: true
-          export-symbols: true
-          target: ${{ matrix.config.target }}
-          build-config: ${{ matrix.config.name == 'Windows' && 'RelWithDebInfo' || 'Release' }}
-
-  package:
-    name: Package builds
+  release:
+    name: Release update
     runs-on: ubuntu-latest
-    needs: ['build']
 
     steps:
-      - uses: geode-sdk/build-geode-mod/combine@main
-        id: build
-
-      - uses: actions/upload-artifact@v7
+      - name: Download Nightly Release
+        uses: robinraju/release-downloader@v1.9
         with:
-          name: Build Output
-          path: ${{ steps.build.outputs.build-output }}
+          tag: nightly
+          fileName: '*'
+          tarBall: false
+          zipBall: true
+          out-file-path: 'artifacts'
 
       - name: Checkout code
         uses: actions/checkout@v6
@@ -103,6 +64,6 @@ jobs:
           tag_name: ${{ steps.version.outputs.version }}
           body: ${{ steps.changelog.outputs.changelog }}
           files: |
-            ${{ steps.build.outputs.build-output }}/*.geode
-            ${{ steps.build.outputs.build-output }}/prevter.imageplus.pdb
-            ${{ steps.build.outputs.build-output }}/*.sym
+            artifacts/*.geode
+            artifacts/*.pdb
+            artifacts/*.sym
