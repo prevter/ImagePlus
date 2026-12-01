@@ -3,12 +3,6 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
-if ("${CMAKE_SYSTEM_NAME}" STREQUAL "iOS" OR IOS)
-    set(CMAKE_OSX_ARCHITECTURES "arm64")
-else()
-    set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64")
-endif()
-
 project(ImagePlus VERSION 1.2.3)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
@@ -37,7 +31,8 @@ endif()
 CPMAddPackage(
     NAME libwebp
     GITHUB_REPOSITORY "webmproject/libwebp"
-    GIT_TAG "63822db"
+    GIT_TAG "627920d"
+    PATCH_COMMAND git apply --ignore-whitespace "${CMAKE_CURRENT_SOURCE_DIR}/patches/0001-Fix-clang-builds-when-targeting-MSVC.patch"
     OPTIONS
         "WEBP_BUILD_CWEBP OFF"
         "WEBP_BUILD_DWEBP OFF"
