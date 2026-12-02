@@ -12,17 +12,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
       - name: Download Nightly Release
         uses: robinraju/release-downloader@v1.9
         with:
           tag: prerelease
           fileName: '*'
           tarBall: false
-          zipBall: true
+          zipBall: false
           out-file-path: 'artifacts'
-
-      - name: Checkout code
-        uses: actions/checkout@v6
 
       - name: Get version
         id: version
