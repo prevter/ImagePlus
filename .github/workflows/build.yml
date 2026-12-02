@@ -30,7 +30,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Build the mod
-        uses: geode-sdk/build-geode-mod-docker@v1
+        uses: geode-sdk/build-geode-mod-docker@main
         with:
           target: ${{ matrix.config.target }}
           upload: true
